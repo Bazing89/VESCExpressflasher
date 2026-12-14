@@ -1,43 +1,42 @@
-name: Deploy static content to Pages
+name: Deploy flasher to GitHub Pages
 
-# Run on the main branch or on a manual trigger
+# Runs every time you push to main (e.g. after adding firmware to builds/),
+# or manually from the Actions tab.
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - name: Build library
-        run: npm ci && npm run build
-      - name: Build example
-        run: |
-          cd examples/typescript
-          npm install
-          npm run build
-      - name: Disable Jekyll
-        run: touch examples/typescript/dist/.nojekyll
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+          node-version: 22
+      - name: Build flasher page
+        run: npm ci && npm run site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          folder: examples/typescript/dist
-          clean-exclude: |
-            pr-preview/**
-          # Rebase onto gh-pages so this deploy does not wipe pull request previews.
-          force: false
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

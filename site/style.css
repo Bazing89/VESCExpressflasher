@@ -1,0 +1,105 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #15181d;
+  --muted: #5d6673;
+  --line: #e2e5ea;
+  --accent: #0a7cff;
+  --accent-dark: #0060d1;
+  --ok: #128a44;
+  --ok-bg: #e9f8ef;
+  --err: #b42318;
+  --err-bg: #fdeceb;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.help { color: var(--accent); text-decoration: none; font-size: 15px; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 30px; margin: 0 0 6px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+h2 { font-size: 19px; margin: 0; }
+
+.step {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; margin-bottom: 18px;
+}
+.step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px; flex: none;
+}
+
+.fw-list { display: grid; gap: 10px; }
+.fw {
+  box-sizing: border-box; display: flex; gap: 14px; align-items: flex-start;
+  width: 100%; padding: 14px 16px; border: 2px solid var(--line); border-radius: 10px;
+  cursor: pointer; background: #fff; transition: border-color .15s, background .15s;
+}
+.fw:hover { border-color: #b9c3d0; }
+.fw:focus-visible { outline: 3px solid #9cc8ff; outline-offset: 2px; }
+.fw.selected { border-color: var(--accent); background: #f2f8ff; }
+.fw.disabled { cursor: not-allowed; opacity: .6; }
+.radio {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid #b9c3d0; flex: none; margin-top: 2px;
+}
+.selected .radio { border-color: var(--accent); box-shadow: inset 0 0 0 4px #fff; background: var(--accent); }
+.fw-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fw-title { font-weight: 650; font-size: 17px; }
+.fw-desc { color: var(--text); font-size: 15px; }
+.fw-meta { color: var(--muted); font-size: 13px; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--ok); background: var(--ok-bg);
+  padding: 1px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px;
+}
+.notes { margin-top: 6px; font-size: 14px; }
+.notes summary { color: var(--accent); cursor: pointer; }
+.notes pre { white-space: pre-wrap; font: inherit; margin: 6px 0 0; color: var(--muted); }
+
+.howto { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+.howto li { margin-bottom: 4px; }
+
+.btn {
+  font: inherit; font-weight: 600; border: 0; border-radius: 10px; cursor: pointer;
+  padding: 14px 22px; background: #e9edf2; color: var(--text);
+}
+.btn.primary { background: var(--accent); color: #fff; width: 100%; font-size: 17px; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.btn:disabled { background: #c9d0d9; color: #fff; cursor: not-allowed; }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+
+.progress-wrap { margin-top: 18px; }
+.status { font-weight: 600; margin-bottom: 8px; }
+.bar { height: 12px; background: #e9edf2; border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.pct { color: var(--muted); font-size: 13px; margin-top: 4px; text-align: right; }
+
+.notice { margin-top: 16px; padding: 14px 16px; border-radius: 10px; border: 1px solid transparent; }
+.notice.success { background: var(--ok-bg); color: #0b5a2c; border-color: #bfe8cf; }
+.notice.error { background: var(--err-bg); color: var(--err); border-color: #f5c6c2; }
+#unsupported { margin: 0 0 18px; }
+
+.log { margin-top: 18px; font-size: 14px; }
+.log summary { color: var(--muted); cursor: pointer; }
+.log pre {
+  background: #0f1216; color: #cfd6df; padding: 12px; border-radius: 8px; max-height: 260px;
+  overflow: auto; font-size: 12px; white-space: pre-wrap; margin: 8px 0;
+}
+
+.faq { margin-top: 28px; }
+.faq h2 { margin-bottom: 10px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 8px 0 0; color: var(--muted); }
+.muted { color: var(--muted); }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 32px; }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BMS Firmware Updater</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" id="brand" href="#">Nexus Battery Solutions</a>
+      <a class="help" id="helpLink" href="#" target="_blank" rel="noopener">Need help?</a>
+    </header>
+
+    <main>
+      <h1 id="pageTitle">BMS Firmware Updater</h1>
+      <p class="lead">Update your BMS straight from your browser. Pick a version, plug in the USB cable, and click install.</p>
+
+      <div class="notice error" id="unsupported" hidden>
+        <strong>This browser can't talk to USB devices.</strong>
+        Please open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a Windows, Mac, Linux or ChromeOS computer.
+        (Safari, Firefox and iPhone/iPad are not supported.)
+      </div>
+
+      <section class="step" id="stepPick">
+        <div class="step-head"><span class="num">1</span><h2>Choose a firmware version</h2></div>
+        <div id="firmwareList" class="fw-list" role="radiogroup" aria-label="Firmware version">
+          <p class="muted">Loading available versions…</p>
+        </div>
+      </section>
+
+      <section class="step" id="stepInstall">
+        <div class="step-head"><span class="num">2</span><h2>Plug in and install</h2></div>
+        <ol class="howto">
+          <li>Connect the BMS to this computer with a USB data cable.</li>
+          <li>Click <b>Install</b>, then choose the device in the pop-up and click <b>Connect</b>.</li>
+          <li>Keep the cable plugged in until you see <b>Update complete</b>.</li>
+        </ol>
+        <button id="installBtn" class="btn primary" disabled>Select a version above</button>
+
+        <div id="progressWrap" class="progress-wrap" hidden>
+          <div class="status" id="status">Starting…</div>
+          <div class="bar"><div class="fill" id="bar"></div></div>
+          <div class="pct" id="pct">0%</div>
+        </div>
+
+        <div id="result" class="notice" hidden></div>
+
+        <details class="log">
+          <summary>Technical details</summary>
+          <pre id="log"></pre>
+          <button id="copyLog" class="btn small">Copy log</button>
+        </details>
+      </section>
+
+      <section class="faq">
+        <h2>Troubleshooting</h2>
+        <details>
+          <summary>The device doesn't show up in the pop-up</summary>
+          <p>Try a different USB cable (many cables only charge and don't carry data) and a different USB port. On Windows, the first connection can take a few seconds while drivers install.</p>
+        </details>
+        <details>
+          <summary>It says it couldn't connect</summary>
+          <p>Close VESC Tool or any other app that may be using the port, unplug the BMS, plug it back in, and try again. If it still fails, hold the BOOT button (if your board has one) while plugging in the cable.</p>
+        </details>
+        <details>
+          <summary>The update failed halfway</summary>
+          <p>Nothing is lost. Unplug and replug the BMS and run the install again. The bootloader is never removed, so you can always retry.</p>
+        </details>
+        <details>
+          <summary>Will I lose my settings?</summary>
+          <p>Normally no. A standard update only replaces the firmware; your saved configuration and scripts stay on the device. If a release needs a full reset, its description will say so.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer><span id="footerBrand"></span> · Powered by esptool-js</footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

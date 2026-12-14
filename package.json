@@ -1,5 +1,5 @@
 {
-  "name": "esptool-js",
+  "name": "vesc-express-flasher",
   "version": "0.7.1",
   "type": "module",
   "module": "lib/index.js",
@@ -12,14 +12,15 @@
   ],
   "scripts": {
     "build": "npm run clean && tsc && rollup --config",
-    "clean": "rimraf lib bundle.js .parcel-cache esptool-js-*.tgz",
+    "clean": "rimraf lib bundle.js dist .parcel-cache esptool-js-*.tgz",
     "format": "prettier --write \"src/**/*.ts\"",
     "genDocs": "rimraf docs && typedoc",
     "lint": "eslint . --ext .ts",
     "lintAndFix": "eslint . --ext .ts --fix",
     "prepare": "npm run build",
     "test": "node --test test/esm-load.test.js test/intel-hex.test.js test/change-baud.test.js test/md5.test.js test/hard-reset.test.js",
-    "prepublishOnly": "npm run test && npm run lint"
+    "manifest": "node scripts/build-manifest.mjs",
+    "site": "npm run build && node scripts/build-site.mjs"
   },
   "repository": {
     "type": "git",
@@ -57,5 +58,7 @@
   },
   "overrides": {
     "minimatch@>=10": "11.0.1"
-  }
+  },
+  "private": true,
+  "description": "Browser-based one-click ESP32-C3 (VESC Express) firmware updater, built on esptool-js"
 }
