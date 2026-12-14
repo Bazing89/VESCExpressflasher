@@ -1,0 +1,4 @@
+- Firmware version 1.1.
+- Built for NexusSmartBMS on ESP32-C3 with ESP-IDF 5.5.4.
+- Complete flash artifacts are included for recovery or first-time flashing.
+- The application image is within the 1600 KB OTA slot limit.
