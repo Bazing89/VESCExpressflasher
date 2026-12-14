@@ -3,7 +3,9 @@
 A one-click firmware updater for ESP32-C3 based BMS boards (VESC Express). Customers open the page in
 Chrome or Edge, pick a firmware version, plug in USB and click **Install**. No software to install.
 
-Live page (after the first deploy): **https://bazing89.github.io/VESCExpressflasher/**
+Customer page: **https://nexusbatterysolutions.com/firmware/**
+(served by the Cloudflare Worker in [`cloudflare/worker.js`](cloudflare/worker.js), which proxies the
+GitHub Pages build at https://bazing89.github.io/VESCExpressflasher/).
 
 ## Publishing a new firmware version
 
@@ -13,17 +15,19 @@ Live page (after the first deploy): **https://bazing89.github.io/VESCExpressflas
 3. The **Deploy flasher to GitHub Pages** action rebuilds the page in about a minute.
    The new version appears on the page automatically.
 
-Link straight to a version with `?version=<folder name>`, e.g. `.../VESCExpressflasher/?version=v6.05`.
 
-## Adding it to your website
+## How it's hosted on nexusbatterysolutions.com
 
-Link a button on your store to the page URL above (simplest and most reliable).
+The domain is on Cloudflare (proxied), so a Worker named `nexus-firmware-updater` handles only
+`nexusbatterysolutions.com/firmware*` and `www.nexusbatterysolutions.com/firmware*`. Everything else still
+goes to Shopify. The Worker fetches the page from GitHub Pages, so there's nothing to redeploy on
+Cloudflare when you add firmware: push to `main` and the domain updates within a couple of minutes.
 
-To embed it inside a page instead, use an iframe with USB permission:
+If you edit `cloudflare/worker.js`, redeploy it from the Cloudflare dashboard (Workers & Pages →
+nexus-firmware-updater → Edit code) or with `npx wrangler deploy cloudflare/worker.js --name nexus-firmware-updater`.
 
-```html
-<iframe src="https://bazing89.github.io/VESCExpressflasher/" allow="serial" style="width:100%;height:1400px;border:0"></iframe>
-```
+Link to it from your Shopify menu or product pages with `/firmware/`, or straight to one version with
+`/firmware/?version=v6.05`.
 
 ## Customising
 
